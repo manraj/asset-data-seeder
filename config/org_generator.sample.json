@@ -1,0 +1,108 @@
+{
+  "count": 25,
+  "output_file": "output/org_sample.csv",
+  "delimiter": ",",
+  "default_missing": "",
+  "fields": {
+    "code": {
+      "type": "template",
+      "template": "ORG-{seq:04d}"
+    },
+    "global_code": {
+      "type": "template",
+      "template": "GLB-{seq:04d}"
+    },
+    "name": {
+      "type": "template",
+      "template": "Organization {seq}"
+    },
+    "org_type_id": {
+      "type": "choice",
+      "values": [1, 2, 3]
+    },
+    "parent_id": {
+      "type": "choice",
+      "values": ["", 1, 2, 3, 4],
+      "weights": [60, 10, 10, 10, 10]
+    },
+    "address1": {
+      "type": "choice",
+      "values": [
+        "100 Market St",
+        "250 Innovation Ave",
+        "742 Evergreen Ter",
+        "88 Logistics Park",
+        "12 Harbor Blvd"
+      ]
+    },
+    "address2": {
+      "type": "choice",
+      "values": ["Suite 100", "Suite 220", "Floor 3", "", ""]
+    },
+    "city": {
+      "type": "choice",
+      "values": ["Dallas", "Austin", "Phoenix", "Denver", "Atlanta"]
+    },
+    "state": {
+      "type": "choice",
+      "values": ["TX", "TX", "AZ", "CO", "GA"]
+    },
+    "postal_code": {
+      "type": "choice",
+      "values": ["75201", "73301", "85001", "80202", "30301"]
+    },
+    "country": {
+      "type": "fixed",
+      "value": "USA"
+    },
+    "url": {
+      "type": "template",
+      "template": "https://org-{seq}.example.com"
+    },
+    "contact_name": {
+      "type": "choice",
+      "values": ["Ava Johnson", "Liam Smith", "Noah Davis", "Mia Martinez", "Ethan Wilson"]
+    },
+    "phone_number": {
+      "type": "template",
+      "template": "214555{seq:04d}"
+    },
+    "email": {
+      "type": "template",
+      "template": "contact{seq}@example.com"
+    },
+    "resource_id": {
+      "type": "choice",
+      "values": ["", 1001, 1002, 1003],
+      "weights": [70, 10, 10, 10]
+    },
+    "resource_url": {
+      "type": "template",
+      "template": "https://cdn.example.com/resource/{seq}"
+    },
+    "created_by": {
+      "type": "fixed",
+      "value": "seed-script"
+    },
+    "modified_by": {
+      "type": "fixed",
+      "value": "seed-script"
+    },
+    "created_date": {
+      "type": "datetime_range",
+      "start": "2024-01-01T00:00:00",
+      "end": "2024-12-31T23:59:59",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "modified_date": {
+      "type": "datetime_range",
+      "start": "2025-01-01T00:00:00",
+      "end": "2025-12-31T23:59:59",
+      "format": "%Y-%m-%d %H:%M:%S"
+    },
+    "deleted": {
+      "type": "fixed",
+      "value": 0
+    }
+  }
+}
